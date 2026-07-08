@@ -1,0 +1,28 @@
+{
+  "name": "intossh-marketplace",
+  "owner": {
+    "name": "Jarda Tesař"
+  },
+  "metadata": {
+    "description": "A personal marketplace of Claude Code plugins and skills. Currently hosts codex-oppose, an adversarial Codex second opinion for Claude Code.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "codex-oppose",
+      "source": "./plugins/codex-oppose",
+      "description": "Gets an adversarial second opinion from OpenAI Codex on a proposal, implementation, or git diff. Runs the local Codex CLI as an independent opponent that critiques the work and proposes its own alternative for discussion.",
+      "version": "0.1.1",
+      "author": {
+        "name": "Jarda Tesař"
+      },
+      "category": "code-review",
+      "tags": [
+        "codex",
+        "adversarial-review",
+        "second-opinion",
+        "multi-agent"
+      ]
+    }
+  ]
+}

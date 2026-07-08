@@ -1,0 +1,8 @@
+# Codex local session/auth artifacts, should never be committed
+.codex/
+auth.json
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~
