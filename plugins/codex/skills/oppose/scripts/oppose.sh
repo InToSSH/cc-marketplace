@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# codex-oppose.sh — runs Codex as an adversarial opponent over a proposal,
+# oppose.sh — runs Codex as an adversarial opponent over a proposal,
 # file(s), or git diff, and returns structured critique on stdout.
 #
 # Usage:
-#   codex-oppose.sh <file> [<file2> ...]        # oppose one or more files
-#   codex-oppose.sh --diff [<git-ref>]          # oppose a git diff (default: HEAD)
-#   codex-oppose.sh --staged                    # oppose staged changes
-#   cat proposal.md | codex-oppose.sh --stdin   # oppose text from stdin
+#   oppose.sh <file> [<file2> ...]        # oppose one or more files
+#   oppose.sh --diff [<git-ref>]          # oppose a git diff (default: HEAD)
+#   oppose.sh --staged                    # oppose staged changes
+#   cat proposal.md | oppose.sh --stdin   # oppose text from stdin
 #
 # Optional flags (before targets):
 #   --context "<text>"     intent + hard constraints + background for the opponent.
@@ -136,7 +136,7 @@ fi
 # The content (diff/files/stdin) can exceed the OS argument-size limit
 # (ARG_MAX) when passed inside the prompt argument, so it is always written
 # to a private temp dir that Codex reads in-sandbox (like --spec files).
-CONTENT_DIR="$(mktemp -d -t codex-oppose.XXXXXX)"
+CONTENT_DIR="$(mktemp -d -t oppose.XXXXXX)"
 CONTENT_FILE="${CONTENT_DIR}/source-under-review.txt"
 printf '%s\n' "$CONTENT" > "$CONTENT_FILE"
 trap 'rm -rf "$CONTENT_DIR"' EXIT

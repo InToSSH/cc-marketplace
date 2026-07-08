@@ -6,7 +6,7 @@ added under `plugins/` and listed in `.claude-plugin/marketplace.json`.
 
 ## Plugins
 
-### codex-oppose
+### codex
 
 Gets an adversarial second opinion from OpenAI Codex on your work. Claude
 implements, and a second, independent engineer — OpenAI Codex, running locally —
@@ -14,7 +14,7 @@ critiques the result and proposes its own alternative for discussion. Two models
 with different blind spots catch more than one. It is built to slot into Claude
 Code [Agent Teams](https://code.claude.com/docs/en/agent-teams), where one
 teammate owns the "opponent" role. See
-[`plugins/codex-oppose/README.md`](plugins/codex-oppose/README.md).
+[`plugins/codex/README.md`](plugins/codex/README.md).
 
 ## What's in here
 
@@ -23,14 +23,14 @@ teammate owns the "opponent" role. See
 ├── .claude-plugin/
 │   └── marketplace.json         # marketplace catalog (lists every plugin)
 ├── plugins/
-│   └── codex-oppose/            # one folder per plugin; add more here
+│   └── codex/                   # one folder per plugin; add more here
 │       ├── .claude-plugin/
 │       │   └── plugin.json      # plugin manifest
 │       ├── skills/
-│       │   └── codex-oppose/
+│       │   └── oppose/
 │       │       ├── SKILL.md     # instructions Claude reads
 │       │       └── scripts/
-│       │           └── codex-oppose.sh
+│       │           └── oppose.sh
 │       └── README.md            # plugin-specific docs
 └── README.md                    # this file
 ```
@@ -41,7 +41,7 @@ In a Claude Code session:
 
 ```
 /plugin marketplace add intossh/cc-marketplace
-/plugin install codex-oppose@intossh-marketplace
+/plugin install codex@intossh-marketplace
 ```
 
 The first command registers this marketplace; the second installs a plugin from
@@ -71,10 +71,10 @@ then run `codex` once to authenticate. See the
 
 ## How it's used
 
-Once installed, the skill is available as `/codex-oppose:codex-oppose` and, more
+Once installed, the skill is available as `/codex:oppose` and, more
 usefully, Claude invokes it on its own when a non-trivial piece of work is
 finished and an independent review would help. See
-[`plugins/codex-oppose/README.md`](plugins/codex-oppose/README.md) for details on
+[`plugins/codex/README.md`](plugins/codex/README.md) for details on
 the `--context` / `--spec` flags, the Agent Teams wiring, and how the opponent's
 output is structured.
 
@@ -95,7 +95,7 @@ output is structured.
 
 Only install plugins from sources you trust — and that includes a plugin shared
 by a colleague. Before enabling, read the bundled files, especially
-`scripts/codex-oppose.sh`, and confirm they do what they claim. This plugin's
+`scripts/oppose.sh`, and confirm they do what they claim. This plugin's
 script is plain, auditable Bash; it invokes `codex exec` in read-only sandbox
 mode and makes no other network calls of its own.
 

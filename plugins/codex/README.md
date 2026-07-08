@@ -1,4 +1,4 @@
-# codex-oppose
+# codex
 
 An adversarial second opinion from OpenAI Codex, for Claude Code.
 
@@ -42,7 +42,7 @@ Notes:
 
 ## How Claude uses it
 
-After install the skill is available as `/codex-oppose:codex-oppose`, but the
+After install the skill is available as `/codex:oppose`, but the
 point is that Claude invokes it **on its own** when a non-trivial piece of work
 is complete and an independent review would help — before marking a change done,
 after finishing a module or feature, on security- or performance-sensitive code,
@@ -82,14 +82,14 @@ passes the feature's spec markdown with `--spec`.
 
 ## Script reference
 
-The script lives at `skills/codex-oppose/scripts/codex-oppose.sh`. Input modes:
+The script lives at `skills/oppose/scripts/oppose.sh`. Input modes:
 
 | Invocation | Opposes |
 |---|---|
-| `codex-oppose.sh <file> [<file2> ...]` | one or more files |
-| `codex-oppose.sh --diff [<git-ref>]` | a git diff (default: `HEAD`) |
-| `codex-oppose.sh --staged` | staged changes |
-| `codex-oppose.sh --stdin` | text piped on stdin |
+| `oppose.sh <file> [<file2> ...]` | one or more files |
+| `oppose.sh --diff [<git-ref>]` | a git diff (default: `HEAD`) |
+| `oppose.sh --staged` | staged changes |
+| `oppose.sh --stdin` | text piped on stdin |
 
 Flags (before targets):
 
@@ -106,7 +106,7 @@ Environment overrides: `CODEX_OPPOSE_MODEL`, `CODEX_OPPOSE_EFFORT`.
 Example:
 
 ```bash
-skills/codex-oppose/scripts/codex-oppose.sh \
+skills/oppose/scripts/oppose.sh \
   --context "Refactoring the dunning state machine. States ACTIVE/PAST_DUE/PAYMENT_REQUIRED/CANCELED are fixed by spec — do not propose changing them, only the transition logic." \
   --spec specs/subscriptions/dunning.md \
   --diff
@@ -120,7 +120,7 @@ on purpose, so its critique is not an echo.
 Give one teammate the opponent role, e.g. in your `CLAUDE.md` or the team brief:
 
 > One teammate holds the "Codex opponent" role. After each completed non-trivial
-> implementation it runs the codex-oppose skill over the finished changes —
+> implementation it runs the oppose skill over the finished changes —
 > passing the feature's intent via `--context` and the feature spec via `--spec`
 > — and brings the verdict back into the shared task list. Other teammates weigh
 > its critique before marking a task done.

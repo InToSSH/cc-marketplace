@@ -1,6 +1,6 @@
 {
-  "name": "codex-oppose",
-  "version": "0.1.1",
+  "name": "codex",
+  "version": "0.2.0",
   "description": "Gets an adversarial second opinion from OpenAI Codex on a proposal, implementation, or git diff. Runs the local Codex CLI as an independent opponent that critiques the work and proposes its own alternative for discussion.",
   "author": {
     "name": "Jarda Tesař"

@@ -1,5 +1,5 @@
 ---
-name: codex-oppose
+name: oppose
 description: >
   Gets an adversarial second opinion from OpenAI Codex on a proposal,
   implementation, or git diff. Runs the local Codex CLI as an independent
@@ -10,7 +10,7 @@ description: >
   done, after finishing a module or feature, for security- or performance-
   sensitive code, or when the user explicitly asks for an opponent, a second
   opinion, "what does Codex think", or an adversarial review.
-allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh:*)
+allowed-tools: Bash(${CLAUDE_PLUGIN_ROOT}/skills/oppose/scripts/oppose.sh:*)
 ---
 
 ## Purpose
@@ -72,7 +72,7 @@ above — almost always attach `--context` and, when a spec exists, `--spec`.
 Recommended default when working on a spec'd feature (pass the intent AND the
 spec, then the changes to oppose):
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh \
+${CLAUDE_PLUGIN_ROOT}/skills/oppose/scripts/oppose.sh \
   --context "Implementing the X part of feature Y. Constraint: <hard limits>. Already rejected: <what and why>." \
   --spec specs/feature-y/spec.md \
   --diff
@@ -80,36 +80,36 @@ ${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh \
 
 Oppose specific files, with intent:
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh --context "<what this code does and why>" \
+${CLAUDE_PLUGIN_ROOT}/skills/oppose/scripts/oppose.sh --context "<what this code does and why>" \
   path/to/Model.php path/to/Service.php
 ```
 
 Oppose the current uncommitted changes (most common case after finishing work):
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh --context "<intent>" --spec specs/feature-y/spec.md --diff
+${CLAUDE_PLUGIN_ROOT}/skills/oppose/scripts/oppose.sh --context "<intent>" --spec specs/feature-y/spec.md --diff
 ```
 
 Bare form (only when no spec or meaningful intent exists — weaker, Codex judges
 blind):
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh --diff
+${CLAUDE_PLUGIN_ROOT}/skills/oppose/scripts/oppose.sh --diff
 ```
 
 Oppose only the staged changes:
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh --staged
+${CLAUDE_PLUGIN_ROOT}/skills/oppose/scripts/oppose.sh --staged
 ```
 
 Oppose a proposal/text that is not yet in a file (e.g. a plan just generated):
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh --stdin <<'EOF'
+${CLAUDE_PLUGIN_ROOT}/skills/oppose/scripts/oppose.sh --stdin <<'EOF'
 <paste the proposal or plan to oppose here>
 EOF
 ```
 
 Narrow the focus when there is a specific concern:
 ```bash
-${CLAUDE_PLUGIN_ROOT}/skills/codex-oppose/scripts/codex-oppose.sh --focus "security,SQL injection,race conditions" --diff
+${CLAUDE_PLUGIN_ROOT}/skills/oppose/scripts/oppose.sh --focus "security,SQL injection,race conditions" --diff
 ```
 
 ## What to do with the output
