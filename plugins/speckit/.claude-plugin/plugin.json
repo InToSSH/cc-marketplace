@@ -1,0 +1,16 @@
+{
+  "name": "speckit",
+  "version": "0.1.0",
+  "description": "Companion skills for GitHub spec-kit. `architecture` distills a planned feature's key design decisions and new tables, enums, classes, endpoints and rights, checks each against the existing codebase, and writes a compact architecture.md review before /speckit-implement.",
+  "author": {
+    "name": "Jarda Tesař"
+  },
+  "license": "MIT",
+  "keywords": [
+    "spec-kit",
+    "speckit",
+    "architecture",
+    "design-review",
+    "spec-driven-development"
+  ]
+}

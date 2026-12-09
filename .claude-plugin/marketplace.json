@@ -4,8 +4,8 @@
     "name": "Jarda Tesař"
   },
   "metadata": {
-    "description": "A personal marketplace of Claude Code plugins and skills. Currently hosts codex (the `oppose` skill), an adversarial Codex second opinion for Claude Code.",
-    "version": "0.1.0"
+    "description": "A personal marketplace of Claude Code plugins and skills: codex (an adversarial Codex second opinion) and speckit (an architecture review for spec-kit features).",
+    "version": "0.2.0"
   },
   "plugins": [
     {
@@ -22,6 +22,22 @@
         "adversarial-review",
         "second-opinion",
         "multi-agent"
+      ]
+    },
+    {
+      "name": "speckit",
+      "source": "./plugins/speckit",
+      "description": "Companion skills for GitHub spec-kit. `architecture` distills a planned feature's key design decisions and new tables, enums, classes, endpoints and rights, checks each against the existing codebase, and writes a compact architecture.md review before /speckit-implement.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Jarda Tesař"
+      },
+      "category": "architecture",
+      "tags": [
+        "spec-kit",
+        "architecture",
+        "design-review",
+        "spec-driven-development"
       ]
     }
   ]

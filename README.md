@@ -16,6 +16,15 @@ Code [Agent Teams](https://code.claude.com/docs/en/agent-teams), where one
 teammate owns the "opponent" role. See
 [`plugins/codex/README.md`](plugins/codex/README.md).
 
+### speckit
+
+Companion skills for [GitHub spec-kit](https://github.com/github/spec-kit).
+`/speckit:architecture` runs between `/speckit-tasks` and `/speckit-implement`:
+it distills a planned feature's key design decisions and new tables, enums,
+classes, endpoints and rights, checks each against the existing codebase
+(✅ consistent / 🆕 new pattern / ⚠️ deviation), and writes a compact
+`architecture.md` review. See [`plugins/speckit/README.md`](plugins/speckit/README.md).
+
 ## What's in here
 
 ```
@@ -23,15 +32,22 @@ teammate owns the "opponent" role. See
 ├── .claude-plugin/
 │   └── marketplace.json         # marketplace catalog (lists every plugin)
 ├── plugins/
-│   └── codex/                   # one folder per plugin; add more here
+│   ├── codex/                   # one folder per plugin; add more here
+│   │   ├── .claude-plugin/
+│   │   │   └── plugin.json      # plugin manifest
+│   │   ├── skills/
+│   │   │   └── oppose/
+│   │   │       ├── SKILL.md     # instructions Claude reads
+│   │   │       └── scripts/
+│   │   │           └── oppose.sh
+│   │   └── README.md            # plugin-specific docs
+│   └── speckit/
 │       ├── .claude-plugin/
-│       │   └── plugin.json      # plugin manifest
+│       │   └── plugin.json
 │       ├── skills/
-│       │   └── oppose/
-│       │       ├── SKILL.md     # instructions Claude reads
-│       │       └── scripts/
-│       │           └── oppose.sh
-│       └── README.md            # plugin-specific docs
+│       │   └── architecture/
+│       │       └── SKILL.md
+│       └── README.md
 └── README.md                    # this file
 ```
 
@@ -42,6 +58,7 @@ In a Claude Code session:
 ```
 /plugin marketplace add intossh/cc-marketplace
 /plugin install codex@intossh-marketplace
+/plugin install speckit@intossh-marketplace
 ```
 
 The first command registers this marketplace; the second installs a plugin from
@@ -56,7 +73,7 @@ To update later, push changes here and have users run:
 
 ## Prerequisites
 
-The plugin drives the **Codex CLI**, which must be installed and authenticated
+The `codex` plugin drives the **Codex CLI**, which must be installed and authenticated
 on each user's machine. On Arch Linux:
 
 ```bash
